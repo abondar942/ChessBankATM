@@ -1,0 +1,138 @@
+# ============================================================
+# .gitignore for ATM full-stack project
+# Place this file at the repository root (ATM/) to activate it.
+# Stack: ASP.NET Core 8 + Vue 3/Vite + MySQL
+# ============================================================
+
+
+# ------------------------------------------------------------
+# .NET / C# (WebApplication1/)
+# ------------------------------------------------------------
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Publish output
+**/publish/
+**/out/
+
+# Entity Framework migrations snapshot lock
+# (keep Migrations/ folder but ignore compiled artifacts)
+**/Migrations/*.Designer.cs
+
+# .NET user secrets (contain real credentials, never commit)
+**/secrets.json
+
+# NuGet
+*.nupkg
+*.snupkg
+**/packages/
+!**/packages/repositories.config
+
+# Rider / Visual Studio
+.vs/
+.idea/
+*.rsuser
+*.DotSettings.user
+
+# Test results
+**/TestResults/
+**/coverage/
+*.coveragexml
+*.trx
+
+
+# ------------------------------------------------------------
+# Node.js / Vue 3 / Vite (atm-frontend/)
+# ------------------------------------------------------------
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Vite cache
+**/.vite-cache/
+
+# npm / yarn / pnpm lock files — keep ONE that your team uses
+# Uncomment the lines for lock files you do NOT use:
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Storybook / test coverage (if added later)
+**/storybook-static/
+**/.nyc_output/
+
+
+# ------------------------------------------------------------
+# Environment / secrets
+# ------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.production.local
+appsettings.Production.json
+
+
+# ------------------------------------------------------------
+# Operating system
+# ------------------------------------------------------------
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Linux
+*~
+
+
+# ------------------------------------------------------------
+# Editors / IDEs
+# ------------------------------------------------------------
+*.swp
+*.swo
+*~
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+# Keep .vscode/extensions.json if you want to share recommended extensions
+!.vscode/extensions.json
+
+
+# ------------------------------------------------------------
+# Docker
+# ------------------------------------------------------------
+# Do NOT ignore Dockerfile — it should be committed.
+# Ignore local override files if present:
+docker-compose.override.yml
+.docker/
+
+
+# ------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+#-----------
+# Misc
+#-----------
+SQLInstallationErrorLog.txt

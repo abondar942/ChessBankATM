@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root {
+  --black: #0a0a0a;
+  --deep-black: #053505;
+  --ivory: #f5f0e8;
+  --cream: #e8dfc8;
+  --gold: #c9a84c;
+  --gold-light: #e8c96b;
+  --gold-dark: #8b6914;
+  --dark-square: #1a1208;
+  --light-square: #d4b483;
+  --board-border: #2a1f08;
+  --error: #cc2200;
+  --success: #2a6b2a;
+  --text-primary: #f5f0e8;
+  --text-secondary: #b8a882;
+  --shadow-gold: 0 0 30px rgba(201, 168, 76, 0.3);
+  --shadow-deep: 0 8px 40px rgba(0,0,0,0.8);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: var(--deep-black);
+  color: var(--text-primary);
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Chess board background pattern */
+#app::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-conic-gradient(
+      rgba(201, 168, 76, 0.14) 0% 25%,
+      rgba(0,0,0,0.20) 0% 50%
+    );
+  /* slightly smaller tiles and crisper contrast for the chessboard backdrop */
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Vignette overlay */
+#app::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.85) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ATM Machine Container */
+.atm-machine {
+  position: relative;
+  z-index: 1;
+  width: 480px;
+  background: linear-gradient(160deg, #1a1410 0%, #0d0b08 50%, #1a1410 100%);
+  border: 2px solid var(--gold-dark);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow:
+    var(--shadow-deep),
+    var(--shadow-gold),
+    inset 0 1px 0 rgba(201,168,76,0.2),
+    inset 0 -1px 0 rgba(0,0,0,0.5);
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ATM Header */
+.atm-header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+}
+
+.atm-brand {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 20px rgba(201,168,76,0.5);
+}
+
+.atm-tagline {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  letter-spacing: 0.05em;
+}
+
+/* Screen */
+.atm-screen {
+  background: #060a06;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 8px;
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow:
+    inset 0 2px 10px rgba(0,0,0,0.8),
+    0 0 15px rgba(201,168,76,0.1);
+}
+
+.atm-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(180deg,
+    rgba(201,168,76,0.03) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(0,0,0,0.2) 100%
+  );
+  pointer-events: none;
+}
+
+/* Screen scanline effect */
+.atm-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.05) 2px,
+    rgba(0,0,0,0.05) 4px
+  );
+  pointer-events: none;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+  color: var(--deep-black);
+  border: none;
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(201,168,76,0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(201,168,76,0.5);
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.4);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn-secondary:hover {
+  background: rgba(201,168,76,0.1);
+  border-color: var(--gold);
+}
+
+.btn-danger {
+  background: transparent;
+  color: #cc4422;
+  border: 1px solid rgba(204,68,34,0.4);
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.btn-danger:hover {
+  background: rgba(204,68,34,0.1);
+  border-color: #cc4422;
+}
+
+/* Inputs */
+.atm-input {
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 6px;
+  color: var(--ivory);
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  padding: 12px 16px;
+  width: 100%;
+  transition: border-color 0.2s ease;
+  outline: none;
+}
+
+.atm-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(201,168,76,0.2);
+}
+
+.atm-input::placeholder {
+  color: rgba(184,168,130,0.4);
+  font-style: italic;
+}
+
+/* Section titles */
+.screen-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Messages */
+.msg-error {
+  background: rgba(204,34,0,0.15);
+  border: 1px solid rgba(204,34,0,0.4);
+  color: #ff6644;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.msg-success {
+  background: rgba(42,107,42,0.15);
+  border: 1px solid rgba(42,107,42,0.4);
+  color: #66bb66;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  text-align: center;
+  margin-top: 12px;
+}
+
+/* Chess piece divider */
+.chess-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.chess-divider::before,
+.chess-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+}
+
+.chess-divider span {
+  color: var(--gold);
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 10px rgba(201,168,76,0.3); }
+  50% { box-shadow: 0 0 25px rgba(201,168,76,0.6); }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease forwards;
+}
